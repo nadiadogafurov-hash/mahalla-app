@@ -1,0 +1,57 @@
+name: Mahalla APK Build
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Kodni olish
+        uses: actions/checkout@v4
+
+      - name: Java o'rnatish
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Flutter o'rnatish
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: 'stable'
+          cache: true
+
+      - name: app_config.dart yaratish
+        run: |
+          cat > lib/core/config/app_config.dart << 'EOF'
+          class AppConfig {
+            AppConfig._();
+            static const String supabaseUrl    = '${{ secrets.SUPABASE_URL }}';
+            static const String supabaseAnonKey = '${{ secrets.SUPABASE_ANON_KEY }}';
+            static const String appName = 'Mahalla';
+            static const int pageSize = 20;
+          }
+          EOF
+
+      - name: Dependencies o'rnatish
+        run: flutter pub get
+
+      - name: Kodni tahlil qilish
+        run: flutter analyze
+        continue-on-error: true
+
+      - name: APK build
+        run: flutter build apk --debug --no-tree-shake-icons
+
+      - name: APK saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: mahalla-apk-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 30
