@@ -1,16 +1,64 @@
-# mahalla_app
+# 🏘️ Mahalla App
 
-A new Flutter project.
+**O‘zbekiston tumanlari uchun mahalliy Super App**
 
-## Getting Started
+[![Flutter](https://img.shields.io/badge/Flutter-3.24-blue.svg)](https://flutter.dev)
+[![Supabase](https://img.shields.io/badge/Supabase-2.14-green.svg)](https://supabase.com)
 
-This project is a starting point for a Flutter application.
+## Haqida
 
-A few resources to get you started if this is your first Flutter project:
+Mahalla — O‘zbekistoning **Oqdaryo tumani** uchun yaratilgan mahalliy Super App.
+Bir ilovada barcha mahalliy xizmatlar: savdo, biznes, taxi, yangiliklar.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Xususiyatlar
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- 📱 **Marketplace** — Elektronika, ko‘chmas mulk, avtomobil e’lonlari
+- 🏪 **Biznes Profil** — Do‘konlar, kafelar, ustalar
+- 💬 **Real-time Chat** — Sotuvchi bilan to‘g‘ridan muloqot
+- 📸 **Stories** — 24 soatlik e’lonlar (Instagram uslubida)
+- 🚗 **Taxi** — Mahalliy haydovchilar
+- 📍 **Geo Tanlash** — Viloyat → Tuman → Mahalla
+
+## Texnik Stack
+
+| Qism | Texnologiya |
+|------|-------------|
+| Mobile | Flutter 3.24 (Android + iOS) |
+| Backend | Supabase (PostgreSQL + Auth + Storage + Realtime) |
+| State | Flutter BLoC |
+| Navigation | go_router 14 |
+| Auth | SMS OTP (Phone Auth) |
+
+## Ishga Tushirish
+
+```bash
+git clone https://github.com/nadiadogafurov-hash/mahalla-app
+cd mahalla-app
+flutter pub get
+flutter run
+```
+
+## Supabase
+
+- URL: `https://laqsrobytlwxvmlfiati.supabase.co`
+- Schema: `supabase_schema.sql`
+- Qo‘shimcha: `CODEX.md` faylini o‘qing
+
+## Loyiha Tuzilmasi
+
+```
+lib/
+├── core/config/        # Router, AppConfig
+├── core/theme/         # Ranglar, Tema
+├── presentation/
+│   ├── auth/          # Kirish (OTP)
+│   ├── home/          # Bosh sahifa + Stories
+│   ├── listings/      # E’lonlar (CRUD)
+│   ├── business/      # Biznes profillar
+│   ├── chat/          # Real-time xabarlar
+│   └── profile/       # Foydalanuvchi profili
+└── widgets/           # Umumiy widgetlar
+```
+
+---
+*Mahalla App — O‘z mahallangda bo‘l 🏘️ | Flutter + Supabase | 2026*
